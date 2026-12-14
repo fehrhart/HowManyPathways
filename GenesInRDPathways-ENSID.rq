@@ -1,0 +1,48 @@
+PREFIX dc:      <http://purl.org/dc/elements/1.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX wp:      <http://vocabularies.wikipathways.org/wp#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+  ?wpid
+  (STR(?titleLit) AS ?title)
+  (STR(?labelLit) AS ?geneLabel)
+  ?symbol
+  ?ensemblId
+WHERE {
+  VALUES ?wpid {
+    "WP2059" "WP2371" "WP2447" "WP3584" "WP3853" "WP3995" "WP3998" "WP4153" "WP4156" "WP4157"
+    "WP4220" "WP4224" "WP4225" "WP4228" "WP4236" "WP4259" "WP4271" "WP4288" "WP4292" "WP4297"
+    "WP4298" "WP4299" "WP4312" "WP4320" "WP4504" "WP4506" "WP4507" "WP4518" "WP4519" "WP4521"
+    "WP4522" "WP4523" "WP4524" "WP4535" "WP4540" "WP4541" "WP4545" "WP4549" "WP4577" "WP4595"
+    "WP4656" "WP4657" "WP4673" "WP4686" "WP4688" "WP4746" "WP4792" "WP4803" "WP4804" "WP4814"
+    "WP4823" "WP4830" "WP4835" "WP4842" "WP4844" "WP4871" "WP4879" "WP4905" "WP4906" "WP4932"
+    "WP4940" "WP4942" "WP4947" "WP4949" "WP4950" "WP4971" "WP5026" "WP5028" "WP5029" "WP5030"
+    "WP5031" "WP5037" "WP5052" "WP5053" "WP5074" "WP5087" "WP5101" "WP5102" "WP5103" "WP5104"
+    "WP5105" "WP5108" "WP5109" "WP5110" "WP5111" "WP5112" "WP5114" "WP5120" "WP5124" "WP5142"
+    "WP5150" "WP5166" "WP5169" "WP5171" "WP5173" "WP5175" "WP5176" "WP5178" "WP5189" "WP5190"
+    "WP5193" "WP5195" "WP5200" "WP5202" "WP5221" "WP5222" "WP5223" "WP5224" "WP5234" "WP5269"
+    "WP5287" "WP5298" "WP5345" "WP5346" "WP5348" "WP5351" "WP5352" "WP5356" "WP5360" "WP5470"
+    "WP5355" "WP5362" "WP5365" "WP5366" "WP5376" "WP5380" "WP5381" "WP5399" "WP5402" "WP5405"
+    "WP5406" "WP5407" "WP5408" "WP5409" "WP5412" "WP5502" "WP5510" "WP5546" "WP5557" "WP5566"
+    "WP5575" "WP5573" "WP5565" "WP5572" "WP5567" "WP5568" "WP5563" "WP5564"
+  }
+
+  ?pathwayRDF a wp:Pathway ;
+      dcterms:identifier ?wpid ;
+      dc:title ?titleLit .
+
+  ?gene a wp:GeneProduct ;
+      dcterms:isPartOf ?pathwayRDF ;
+      rdfs:label ?labelLit .
+
+  OPTIONAL {
+    ?gene wp:bdbHgncSymbol ?symbolIri .
+    BIND(REPLACE(STR(?symbolIri), "^.*[/#:]", "") AS ?symbol)
+  }
+  OPTIONAL {
+    ?gene wp:bdbEnsembl ?ensemblIri .
+    BIND(REPLACE(STR(?ensemblIri), "^.*[/#:]", "") AS ?ensemblId)
+  }
+}
+ORDER BY ?wpid ?geneLabel
